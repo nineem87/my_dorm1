@@ -221,6 +221,7 @@ $result = $conn->query($sql);
                                         <div class="d-flex justify-content-between mb-2"><span>ขนาด</span><span class="fw-bold"><?php echo $room['room_size']; ?></span></div>
                                         <div class="d-flex justify-content-between mb-2"><span>ประเภท</span><span class="fw-bold"><?php echo $room['room_type']; ?></span></div>
                                         <div class="d-flex justify-content-between"><span>ค่าไฟ</span><span class="fw-bold">7 บาท/หน่วย</span></div>
+                                        <div class="d-flex justify-content-between"><span>ค่าน้ำ</span><span class="fw-bold">17 บาท/หน่วย</span></div>
                                     </div>
                                     
                                     <?php if(isset($_SESSION['user_id'])): ?>

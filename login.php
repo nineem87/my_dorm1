@@ -79,7 +79,7 @@
                         </div>
                         <div class="form-floating mb-2">
                             <input type="email" class="form-control" name="check_email" placeholder="Email" required>
-                            <label>อีเมล (Email)</label>
+                            <label>อีเมล (Email) </label>
                         </div>
                         <div class="form-floating mb-3">
                             <input type="tel" class="form-control" name="check_phone" placeholder="Phone" required>

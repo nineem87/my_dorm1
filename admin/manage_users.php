@@ -18,22 +18,33 @@ if (isset($_GET['delete_id'])) {
         exit();
     }
 
-    // ลบข้อมูล
+    // ========================================================
+    // 🔥 แก้ไขใหม่: เคลียร์ข้อมูลในตารางลูกๆ ก่อนลบตารางแม่ (users)
+    // ========================================================
+    // ใช้ @ เพื่อซ่อน error กรณีที่บางตารางไม่มีอยู่จริง หรือไม่มีข้อมูลให้ลบ
+    $conn->query("DELETE FROM bookings WHERE user_id = '$del_id'");
+    $conn->query("DELETE FROM bills WHERE user_id = '$del_id'");
+    $conn->query("DELETE FROM maintenance_requests WHERE user_id = '$del_id'");
+    $conn->query("DELETE FROM move_out_requests WHERE user_id = '$del_id'");
+    $conn->query("DELETE FROM parcels WHERE user_id = '$del_id'");
+    // (ถ้ามีตารางอื่นที่มี user_id อีก สามารถก๊อปบรรทัดบนไปแก้ชื่อตารางเพิ่มได้เลยครับ)
+
+    // ลบข้อมูลหลักในตาราง users
     $sql_del = "DELETE FROM users WHERE id = '$del_id'";
     if ($conn->query($sql_del)) {
-        echo "<script>alert('ลบผู้ใช้งานเรียบร้อย'); window.location='manage_users.php';</script>";
+        echo "<script>alert('ลบผู้ใช้งานและประวัติที่เกี่ยวข้องเรียบร้อยแล้ว'); window.location='manage_users.php';</script>";
+    } else {
+        echo "<script>alert('เกิดข้อผิดพลาดในการลบ: " . $conn->error . "'); window.location='manage_users.php';</script>";
     }
 }
 
 // 3. ดึงรายชื่อผู้ใช้ทั้งหมด + ข้อมูลห้องพักปัจจุบัน (ถ้ามี)
-// ใช้ LEFT JOIN เพราะเราอยากเห็นรายชื่อทุกคน แม้เขาจะยังไม่ได้จองห้องก็ตาม
 $sql = "SELECT u.*, r.room_number, r.price 
         FROM users u
         LEFT JOIN bookings b ON u.id = b.user_id AND b.status = 'confirmed'
         LEFT JOIN rooms r ON b.room_id = r.id
         WHERE u.role != 'admin' 
         ORDER BY r.room_number DESC, u.id DESC"; 
-        // เรียงตามห้องก่อน (คนมีห้องขึ้นก่อน) แล้วค่อยเรียงตาม ID ใหม่สุด
 
 $result = $conn->query($sql);
 ?>
@@ -117,15 +128,13 @@ $result = $conn->query($sql);
                                                 </td>
                                                 <td>
                                                     <?php 
-                                                        // ถ้ามี created_at ในตาราง users ให้โชว์
-                                                        // ถ้าไม่มี ให้ลบส่วนนี้ออก หรือไปเพิ่ม column ใน DB
                                                         echo isset($row['created_at']) ? date('d/m/Y', strtotime($row['created_at'])) : '-'; 
                                                     ?>
                                                 </td>
                                                 <td>
                                                     <a href="manage_users.php?delete_id=<?php echo $row['id']; ?>" 
                                                        class="btn btn-sm btn-outline-danger rounded-pill"
-                                                       onclick="return confirm('⚠️ คำเตือน: การลบผู้ใช้นี้อาจส่งผลกระทบต่อข้อมูลการจองและบิลต่างๆ\n\nยืนยันที่จะลบคุณ <?php echo $row['firstname']; ?> ?');">
+                                                       onclick="return confirm('⚠️ คำเตือน: การลบผู้ใช้นี้จะลบข้อมูลประวัติการจอง บิล และการแจ้งซ่อมทั้งหมดของผู้ใช้นี้ด้วย\n\nยืนยันที่จะลบคุณ <?php echo $row['firstname']; ?> ?');">
                                                         <i class="bi bi-trash"></i> ลบ
                                                     </a>
                                                 </td>

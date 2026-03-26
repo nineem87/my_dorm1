@@ -49,28 +49,35 @@ if (!$booking_data) {
 
     <?php include 'navbar.php'; ?>
 
-    <div class="bg-white shadow-sm border-bottom mb-4">
-        <div class="container py-4">
-            <div class="row align-items-center">
-                <div class="col-md-8">
-                    <h2 class="fw-bold mb-1">
-                        👋 สวัสดี, คุณ<?php echo $booking_data['firstname']; ?> 
-                        <span class="text-primary">(ห้อง <?php echo $booking_data['room_number']; ?>)</span>
-                    </h2>
-                    <p class="text-muted mb-0">
-                        <i class="bi bi-file-earmark-check-fill text-success me-1"></i> สถานะสัญญา: 
-                        <span class="text-success fw-bold">ปกติ</span> 
-                        | เข้าอยู่เมื่อ: <?php echo date('d/m/Y', strtotime($booking_data['move_in_date'])); ?>
-                    </p>
-                </div>
-                <div class="col-md-4 text-md-end mt-3 mt-md-0">
-                    <button class="btn btn-outline-danger rounded-pill btn-sm">
-                        <i class="bi bi-exclamation-triangle me-1"></i> แจ้งเหตุฉุกเฉิน
-                    </button>
+   <div class="bg-white shadow-sm border-bottom mb-4">
+    <div class="container py-4">
+        <div class="row align-items-center g-4">
+            
+            <div class="col-md-7">
+                <h2 class="fw-bold mb-1">
+                    👋 สวัสดี, คุณ<?php echo $booking_data['firstname']; ?> 
+                    <span class="text-primary">(ห้อง <?php echo $booking_data['room_number']; ?>)</span>
+                </h2>
+                <p class="text-muted mb-0">
+                    <i class="bi bi-file-earmark-check-fill text-success me-1"></i> สถานะสัญญา: 
+                    <span class="text-success fw-bold">ปกติ</span> 
+                    | เข้าอยู่เมื่อ: <?php echo date('d/m/Y', strtotime($booking_data['move_in_date'])); ?>
+                </p>
+            </div>
+
+            <div class="col-md-5">
+                <div class="alert alert-success d-flex align-items-center rounded-3 shadow-sm mb-0 py-2" role="alert">
+                    <i class="bi bi-shield-check fs-2 me-3"></i>
+                    <div>
+                        <h6 class="alert-heading fw-bold mb-0" style="font-size: 0.95rem;">เงินประกันความเสียหาย/ค่ามัดจำ</h6>
+                        <span class="mb-0" style="font-size: 0.85rem;">ชำระเรียบร้อย <strong>2,000 บาท</strong></span>
+                    </div>
                 </div>
             </div>
+            
         </div>
     </div>
+</div>
 
     <div class="container pb-5">
         

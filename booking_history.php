@@ -81,24 +81,36 @@ $result = $conn->query($sql);
 
                                         <hr>
 
-                                        <div class="row mt-3">
-                                            <div class="col-md-4 mb-2">
-                                                <span class="text-muted small d-block">วันที่แจ้งเข้าพัก (Check-in)</span>
-                                                <span class="fw-bold fs-5 text-dark">
-                                                    <i class="bi bi-calendar-event me-2"></i>
-                                                    <?php echo date('d/m/Y', strtotime($row['move_in_date'])); ?>
-                                                </span>
-                                            </div>
-                                            <div class="col-md-4 mb-2">
-                                                <span class="text-muted small d-block">ค่าเช่ารายเดือน</span>
-                                                <span class="fw-bold">฿<?php echo number_format($row['price']); ?></span>
-                                            </div>
-                                            <div class="col-md-4 mb-2 text-md-end">
-                                                <a href="uploads/slips/<?php echo $row['slip_image']; ?>" target="_blank" class="btn btn-outline-secondary btn-sm rounded-pill">
-                                                    <i class="bi bi-receipt me-1"></i> ดูหลักฐานการโอน
-                                                </a>
-                                            </div>
-                                        </div>
+                                        <div class="row mt-3 align-items-center">
+                                    <div class="col-md-3 mb-3">
+                                        <span class="text-muted small d-block">วันที่แจ้งเข้าพัก (Check-in)</span>
+                                        <span class="fw-bold fs-6 text-dark">
+                                            <i class="bi bi-calendar-event text-primary me-1"></i>
+                                            <?php echo date('d/m/Y', strtotime($row['move_in_date'])); ?>
+                                        </span>
+                                    </div>
+                                    
+                                    <div class="col-md-3 mb-3">
+                                        <span class="text-muted small d-block">ค่าเช่ารายเดือน</span>
+                                        <span class="fw-bold fs-6 text-dark">฿<?php echo number_format($row['price']); ?></span>
+                                    </div>
+                                    
+                                    <div class="col-md-3 mb-3">
+                                        <span class="text-muted small d-block">เงินมัดจำ/ประกัน</span>
+                                        <span class="fw-bold fs-6 text-success">
+                                            ฿2,000
+                                        </span>
+                                        <span class="badge bg-success bg-opacity-10 text-success rounded-pill ms-1 px-2" style="font-size: 0.75rem;">
+                                            <i class="bi bi-check-circle me-1"></i>ชำระแล้ว
+                                        </span>
+                                    </div>
+                                    
+                                    <div class="col-md-3 mb-3 text-md-end">
+                                        <a href="uploads/slips/<?php echo $row['slip_image']; ?>" target="_blank" class="btn btn-outline-secondary btn-sm rounded-pill w-100">
+                                            <i class="bi bi-receipt me-1"></i> ดูหลักฐานการโอน
+                                        </a>
+                                    </div>
+                                </div>
 
                                         <?php if($status == 'confirmed'): ?>
                                             <div class="alert alert-success mt-3 mb-0 py-2 small border-0">

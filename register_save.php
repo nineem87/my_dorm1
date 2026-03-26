@@ -34,7 +34,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     // 5. บันทึกลงฐานข้อมูล (กำหนด role เป็น user เสมอ)
     $sql = "INSERT INTO users (firstname, lastname, email , username, phone, password, role) 
-            VALUES ('$firstname', '$lastname', '$$email' , '$username', '$phone', '$password_hashed', 'user')";
+            VALUES ('$firstname', '$lastname', '$email' , '$username', '$phone', '$password_hashed', 'user')";
 
     if ($conn->query($sql) === TRUE) {
         // สมัครสำเร็จ -> ส่งไปหน้า Login

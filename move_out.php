@@ -62,11 +62,11 @@ $pending_request = $res_check->fetch_assoc();
                                      <p class="text-muted">ห้องพักปัจจุบันของคุณ</p>
                                    </div>
 
-                                 <div class="mb-3">
-                                     <label class="form-label fw-bold">วันที่ต้องการย้ายออก</label>
-                                      <input type="date" name="move_out_date" class="form-control" required min="<?php echo date('Y-m-d'); ?>">
-                                     <div class="form-text text-danger">* กรุณาแจ้งล่วงหน้าอย่างน้อย 30 วัน</div>
-                                 </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">วันที่ต้องการย้ายออก</label>
+                                    <input type="date" name="move_out_date" class="form-control" required min="<?php echo date('Y-m-d', strtotime('+30 days')); ?>">
+                                    <div class="form-text text-danger">* กรุณาแจ้งล่วงหน้าอย่างน้อย 30 วัน</div>
+                                </div>
 
                                  <div class="mb-3">
                                     <label class="form-label fw-bold">เหตุผลการย้ายออก</label>
